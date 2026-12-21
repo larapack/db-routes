@@ -1,19 +1,66 @@
 {
-  "name": "marktopper/db-routes",
-  "description": "DB Routes is a package to run Routes defined in the database.",
-  "version": "0.0.1",
-  "authors": [
-      {
-          "name": "Mark Topper",
-          "email": "hi@webman.io"
-      }
-  ],
-  "autoload": {
-    "classmap": [
-        "src/MarkTopper/DBRoutes"
+    "name": "larapack/db-routes",
+    "description": "Define Laravel routes in the database: controller actions, views and redirects, cached for speed.",
+    "keywords": [
+        "laravel",
+        "routes",
+        "routing",
+        "database",
+        "cms",
+        "redirects",
+        "larapack"
     ],
-    "psr-0": {
-        "MarkTopper\\DBRoutes": "src/MarkTopper/DBRoutes/"
-    }
-  }
+    "license": "MIT",
+    "type": "library",
+    "homepage": "https://github.com/larapack/db-routes",
+    "support": {
+        "issues": "https://github.com/larapack/db-routes/issues",
+        "source": "https://github.com/larapack/db-routes"
+    },
+    "authors": [
+        {
+            "name": "Mark Topper",
+            "email": "hi@webman.io"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/cache": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/console": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/database": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/routing": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/support": "^11.0 || ^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0 || ^10.0 || ^11.0",
+        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Larapack\\DbRoutes\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Larapack\\DbRoutes\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Larapack\\DbRoutes\\DbRoutesServiceProvider"
+            ],
+            "aliases": {
+                "DbRoutes": "Larapack\\DbRoutes\\Facades\\DbRoutes"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
 }
